@@ -1,5 +1,5 @@
 // Service worker: lets the portfolio install as an app and open even with a weak or no connection.
-const CACHE = 'leonel-portfolio-v4';
+const CACHE = 'leonel-portfolio-v5';
 const CORE = ['/', '/manifest.webmanifest', '/assets/icons/app/icon-192.png', '/assets/icons/app/icon-512.png', '/og-image.jpg'];
 
 self.addEventListener('install', e => {

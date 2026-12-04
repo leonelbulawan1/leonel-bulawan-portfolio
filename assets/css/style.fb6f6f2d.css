@@ -2264,3 +2264,5 @@ html.a-rm .edu-status::before{animation:none}
  .skm .skm-row:nth-child(7){padding-left:6px!important;padding-right:6px!important}
 }
 @media (max-width:370px){.skm .skm-list li:first-child:nth-last-child(8) span,.skm .skm-list li:first-child:nth-last-child(8)~li span{font-size:9.8px!important}}
+
+/* build 2026-12-04 */
