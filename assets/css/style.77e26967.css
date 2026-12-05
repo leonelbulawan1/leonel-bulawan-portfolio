@@ -246,9 +246,9 @@ header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backgroun
 
 .contact-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
 @media (max-width:860px){.contact-grid{grid-template-columns:1fr}}
-.contact-grid > div{min-width:0}
+.contact-grid .row > * > div{min-width:0}
 .contact-grid h2{text-transform:none;font-size:clamp(30px,3.6vw,40px)}
-.contact-grid > div > p{color:var(--muted);margin:14px 0 28px;max-width:56ch}
+.contact-grid .row > * > div > p{color:var(--muted);margin:14px 0 28px;max-width:56ch}
 .ci-row{display:flex;gap:20px;align-items:flex-start;margin-bottom:24px}
 .ci-row i{flex:none;width:58px;height:58px;border-radius:50%;background:var(--surface);display:grid;place-items:center}
 .ci-row svg{width:22px;height:22px;stroke:var(--violet-hi);fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -434,7 +434,7 @@ footer{background:var(--night);color:#fff;padding-block:18px 26px}
 @media (prefers-reduced-motion:reduce){.lb,.lb .lb-box,.lb .lb-img img,.lb .lb-cap > *{transition:none!important}}
 
 @media (max-width:860px){
-  .contact-grid > div > h2,.contact-grid > div > p{text-align:center;margin-left:auto;margin-right:auto}
+  .contact-grid .row > * > div > h2,.contact-grid .row > * > div > p{text-align:center;margin-left:auto;margin-right:auto}
   .contact-grid .ci-row{flex-direction:column;align-items:center;text-align:center;gap:10px}
   .contact-grid .ci-row p{text-align:center}
   .contact-grid .ci-row button,.contact-grid .ci-row a{text-align:center}
@@ -854,7 +854,7 @@ body.drawer-lock .ai-greet,body.ai-open .ai-greet{opacity:0;pointer-events:none}
 .pj ul{margin:0;padding-left:18px;color:var(--ink);font-size:14.5px;line-height:1.7}
 .pj-tools{display:flex;flex-wrap:wrap;gap:6px}.pj-tools span{font-size:12.5px;border:1px solid var(--line);padding:4px 10px;border-radius:8px;color:var(--ink)}
 .pj-acts{margin-top:auto;padding-top:6px;display:flex;gap:10px;flex-wrap:wrap}
-@media (min-width:900px){.pj-grid:has(>.pj:only-child){grid-template-columns:1fr}.pj:only-child{flex-direction:row}.pj:only-child .pj-shot{flex:0 0 55%;padding:12px;display:flex;flex-direction:column;justify-content:center}.pj:only-child .pj-body{padding:30px 32px}}
+@media (min-width:900px){.pj-grid:has(>.col:only-child){grid-template-columns:1fr}.pj-grid>.col:only-child>.pj{flex-direction:row}.pj-grid>.col:only-child>.pj .pj-shot{flex:0 0 55%;padding:12px;display:flex;flex-direction:column;justify-content:center}.pj-grid>.col:only-child>.pj .pj-body{padding:30px 32px}}
 @media (max-width:899px){.pj h3,.pj-tools,.pj-acts{text-align:center;justify-content:center}}
 .pj p{text-align:justify}
 @media (max-width:600px){.pj-body{padding:18px}.pj h3{font-size:20px}}
@@ -1488,7 +1488,7 @@ html.a-rm .jr-it,html.a-rm .jr-y{opacity:1!important;transform:none!important}
 #contactView .contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)!important;gap:28px;max-width:1100px;margin:0 auto;align-items:stretch}
 .c-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1);padding:28px;display:flex;flex-direction:column}
 .c-card > h2{font:700 20px/1.3 var(--display)!important;letter-spacing:-.01em;margin:0}
-.contact-grid > .c-card > p{margin:6px 0 22px!important;font-size:14.5px}
+.contact-grid .row > * > .c-card > p{margin:6px 0 22px!important;font-size:14.5px}
 .c-card .ci-row{gap:14px;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .c-card .ci-row:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
 .c-card .ci-row > i{width:40px;height:40px;flex:none}
@@ -1501,11 +1501,11 @@ html.a-rm .jr-it,html.a-rm .jr-y{opacity:1!important;transform:none!important}
 @media (max-width:480px){.c-card{padding:22px 18px}}
 
 /* contact: three info rows spread evenly to match the form height */
-.contact-grid > .c-card:first-child{justify-content:flex-start}
-.contact-grid > .c-card:first-child .ci-row{flex:1;align-items:center;margin-bottom:0;padding:18px 0}
-.contact-grid > .c-card:first-child .ci-row:first-of-type{padding-top:4px}
-.contact-grid > .c-card:first-child .ci-row:last-child{padding-bottom:4px}
-@media (max-width:860px){.contact-grid > .c-card:first-child .ci-row{flex:none}}
+.contact-grid .row > :first-child > .c-card{justify-content:flex-start}
+.contact-grid .row > :first-child > .c-card .ci-row{flex:1;align-items:center;margin-bottom:0;padding:18px 0}
+.contact-grid .row > :first-child > .c-card .ci-row:first-of-type{padding-top:4px}
+.contact-grid .row > :first-child > .c-card .ci-row:last-child{padding-bottom:4px}
+@media (max-width:860px){.contact-grid .row > :first-child > .c-card .ci-row{flex:none}}
 
 /* mobile drawer opens below the header; the header menu button opens and hides it */
 @media (max-width:860px){
@@ -2266,3 +2266,9 @@ html.a-rm .edu-status::before{animation:none}
 @media (max-width:370px){.skm .skm-list li:first-child:nth-last-child(8) span,.skm .skm-list li:first-child:nth-last-child(8)~li span{font-size:9.8px!important}}
 
 /* build 2026-12-04 */
+
+/* Bootstrap grid: these sections now use Bootstrap rows and columns for their layout */
+.certs.row,.xp-cards.row,.pj-grid.row,.facts.row{display:flex;gap:0;grid-template-columns:none}
+.row>.col>.cert,.row>.col>.xp-card,.row>.col>.pj,#contactView .contact-grid .row>*>.c-card{height:100%}
+#contactView .contact-grid{display:block!important}
+.pj-grid.row>.col:only-child{width:100%}

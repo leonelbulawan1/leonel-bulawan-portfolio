@@ -1,0 +1,40 @@
+// Bootstrap 5.3 for Leonel Bulawan's portfolio.
+// Only the layout layer is used (root variables, containers, grid and utilities).
+// Reboot and components are left out so the site's own design stays exactly the same.
+@import "node_modules/bootstrap/scss/functions";
+
+$primary: #5b0fd6;
+$font-family-sans-serif: Inter, "Segoe UI", system-ui, sans-serif;
+
+// breakpoints matched to the site's own layout breakpoints
+$grid-breakpoints: (
+  xs: 0,
+  sm: 561px,
+  md: 761px,
+  lg: 861px,
+  xl: 901px,
+  xxl: 1150px
+);
+$container-max-widths: (
+  xxl: 1360px
+);
+
+@import "node_modules/bootstrap/scss/variables";
+@import "node_modules/bootstrap/scss/variables-dark";
+
+// extra gutter sizes used by the site's grids (g-20 = 20px, g-24, g-26, g-28)
+$gutters: map-merge($spacers, (
+  20: 1.25rem,
+  24: 1.5rem,
+  26: 1.625rem,
+  28: 1.75rem
+));
+
+@import "node_modules/bootstrap/scss/maps";
+@import "node_modules/bootstrap/scss/mixins";
+@import "node_modules/bootstrap/scss/utilities";
+@import "node_modules/bootstrap/scss/root";
+@import "node_modules/bootstrap/scss/containers";
+@import "node_modules/bootstrap/scss/grid";
+@import "node_modules/bootstrap/scss/helpers";
+@import "node_modules/bootstrap/scss/utilities/api";

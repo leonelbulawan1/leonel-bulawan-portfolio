@@ -90,16 +90,17 @@ $('#facts').innerHTML=`<div><i class="fi"><svg viewBox="0 0 24 24"><rect x="3" y
 
 
 /* experience cards (home) */
-$('#xpCards').innerHTML=D.experience.map((x,k)=>`<a class="xp-card" href="#experience" data-xp="${k}"><img src="${IMG[x.logo]}" alt=""><div class="xc-body"><div class="when">${x.duration}</div><h3>${x.position}</h3><p>${x.short} · ${x.type}</p></div><span class="xc-go" aria-hidden="true"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`).join('');
+$('#xpCards').innerHTML=D.experience.map((x,k)=>`<div class="col"><a class="xp-card" href="#experience" data-xp="${k}"><img src="${IMG[x.logo]}" alt=""><div class="xc-body"><div class="when">${x.duration}</div><h3>${x.position}</h3><p>${x.short} · ${x.type}</p></div><span class="xc-go" aria-hidden="true"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>`).join('');
 
 /* certificates */
 const ISS={'Royce Group (Honda)':"assets/icons/issuers/royce-group-honda.png",'DSWD Field Office V':"assets/icons/issuers/dswd-field-office-v.png",'Sololearn':"assets/icons/issuers/sololearn.png",'Asia Open RAN Academy (USAID)':"assets/icons/issuers/asia-open-ran-academy-usaid.png",'Ramon Magsaysay Memorial Colleges':"assets/icons/issuers/ramon-magsaysay-memorial-colleges.png",'DICT Region V – Bicol':"assets/icons/issuers/dict-region-v-bicol.png"};
 const certCard=(c,i)=>`<article class="cert" data-ci="${i}"><button type="button" class="cert-open" data-c="${i}" aria-label="View certificate: ${esc(c.title)}"></button><div class="th"><img src="${IMG.thumbs[c.img]}" alt="" loading="lazy"></div><div class="meta"><h3>${esc(c.title)}</h3><span class="iss">${ISS[c.issuer]?`<img class="iss-logo" src="${ISS[c.issuer]}" alt="" width="26" height="26">`:''}<span>${esc(c.issuer)}</span></span>${c.desc?`<p class="cert-desc">${esc(c.desc)}</p>`:''}<span class="dt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${c.date}</span></div></article>`;
-$('#recentCerts').innerHTML=D.certs.slice(0,3).map((c,i)=>certCard(c,i)).join('');
+const col=h=>`<div class="col">${h}</div>`;
+$('#recentCerts').innerHTML=D.certs.slice(0,3).map((c,i)=>col(certCard(c,i))).join('');
 let filter='All';
 function renderCerts(){const cats=['All','Course','Training','Webinar'];
  {const btn=c=>`<button type="button" data-f="${c}" aria-pressed="${c===filter}">${c} <span class="pf-n">${c==='All'?D.certs.length:D.certs.filter(x=>x.cat===c).length}</span></button>`;$('#filters').innerHTML=cats.map(btn).join('');}
- $('#allCerts').innerHTML=D.certs.map((c,i)=>(filter==='All'||c.cat===filter)?certCard(c,i):'').join('')}
+ $('#allCerts').innerHTML=D.certs.map((c,i)=>(filter==='All'||c.cat===filter)?col(certCard(c,i)):'').join('')}
 $('#filters').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.f===filter)return;filter=b.dataset.f;
  const box=$('#allCerts'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;box.classList.add('leaving');
  setTimeout(()=>{renderCerts();box.classList.remove('leaving');
@@ -145,13 +146,13 @@ const card=(t,d)=>`<div class="tool${d?' dup':''}"${d?' aria-hidden="true"':''}>
   ${full?`<div class="pj-meta"><span><b>Date:</b> ${x.date}</span><span><b>Role:</b> ${x.role}</span><span><b>Team:</b> ${x.team}</span></div><ul>${x.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
   <div class="pj-tools">${x.tools.map(t=>`<span>${t}</span>`).join('')}</div>
   <div class="pj-acts"><a class="btn" href="${x.url}" target="_blank" rel="noopener">View live site${ex}</a><button type="button" class="btn outline" data-pjd="${i}">Project details</button>${x.repo?`<a class="btn outline" href="${x.repo}" target="_blank" rel="noopener">Source code${ex}</a>`:''}</div></div></article>`;
- document.querySelectorAll('[data-pj]').forEach(g=>{const full=!!g.closest('#projectsView');g.innerHTML=D.projects.map((x,i)=>card(x,full,i)).join('')});
+ document.querySelectorAll('[data-pj]').forEach(g=>{const full=!!g.closest('#projectsView');g.innerHTML=D.projects.map((x,i)=>`<div class="col">${card(x,full,i)}</div>`).join('')});
  /* category filter (projects page) */
  const pf=$('#pjFilter'),grid=document.querySelector('#projectsView [data-pj]');
  if(pf&&grid){const cats=[...new Set(D.projects.map(x=>x.cat).filter(Boolean))];const n=c=>D.projects.filter(x=>c==='all'||x.cat===c).length;
   pf.innerHTML=['all',...cats].map(c=>`<button type="button" data-pf="${esc(c)}" aria-pressed="${c==='all'}">${c==='all'?'All':esc(c)} <span class="pf-n">${n(c)}</span></button>`).join('');
   pf.addEventListener('click',e=>{const b=e.target.closest('[data-pf]');if(!b)return;pf.querySelectorAll('[data-pf]').forEach(o=>o.setAttribute('aria-pressed',o===b));const c=b.dataset.pf;let shown=0;
-   grid.querySelectorAll('.pj').forEach(a=>{const on=c==='all'||a.dataset.cat===c;a.hidden=!on;if(on)shown++});$('#pjEmpty').hidden=shown>0})}
+   grid.querySelectorAll('.pj').forEach(a=>{const on=c==='all'||a.dataset.cat===c;(a.closest('.col')||a).hidden=!on;if(on)shown++});$('#pjEmpty').hidden=shown>0})}
  /* project detail dialog */
  const dlg=$('#pjModal');let back=null;
  const openPj=i=>{const x=D.projects[i];back=document.activeElement;const L=(t,a)=>a&&a.length?`<h3>${t}</h3><ul>${a.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:'';
@@ -240,7 +241,7 @@ const RV=(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('Int
   ['.xp .x-art','from-left'],['.xp .x-txt','from-right'],['.ci-row','stagger'],['#contactForm',''],['.contact-grid h2,.contact-grid > div > p',''],['footer .foot > div','stagger']];
  function scan(){for(const [sel,mode] of groups)document.querySelectorAll(sel).forEach((el,i)=>{if(el.classList.contains('rv'))return;
    el.classList.add('rv');if(mode&&mode!=='stagger')el.classList.add(mode);
-   if(mode==='stagger'){const sib=[...el.parentElement.children].filter(c=>c.matches(sel));el.style.setProperty('--d',(Math.min(sib.indexOf(el),5)*.09)+'s')}
+   if(mode==='stagger'){const par=el.parentElement.classList.contains('col')?el.parentElement.parentElement:el.parentElement;const sib=[...par.children].map(c=>c.matches(sel)?c:c.firstElementChild).filter(c=>c&&c.matches(sel));el.style.setProperty('--d',(Math.min(sib.indexOf(el),5)*.09)+'s')}
    const r=el.getBoundingClientRect();if(el.offsetParent&&r.top>innerHeight)el.classList.add('out-down');io.observe(el)})}
  return {scan}})();
 
